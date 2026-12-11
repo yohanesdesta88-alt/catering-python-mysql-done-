@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Pesan Paket{% endblock %}
+{% block content %}
+<section class="page-head">
+  <span class="eyebrow">PEMESANAN</span>
+  <h1>{{ package.nama_paket }}</h1>
+  <p>{{ package.deskripsi }}</p>
+</section>
+<div class="order-layout">
+  <section class="panel">
+    <h2>Ringkasan paket</h2>
+    <p class="price-large">Rp {{ "{:,.0f}".format(package.harga|float).replace(",", ".") }}</p>
+    <p class="muted">Kapasitas maksimal {{ package.kapasitas }} tamu.</p>
+    <p>Menu yang diterima mengikuti komposisi paket dari vendor.</p>
+  </section>
+  <form class="panel form-panel" method="post">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <h2>Informasi acara</h2>
+    <label>Nama acara<input name="nama_acara" placeholder="Contoh: Pernikahan keluarga" required></label>
+    <label>Tanggal acara<input type="date" name="tanggal_acara" required></label>
+    <label>Lokasi acara<input name="lokasi_acara" placeholder="Alamat lengkap lokasi acara" required></label>
+    <label>Jumlah tamu<input type="number" name="jumlah_tamu" min="1" max="{{ package.kapasitas }}" required></label>
+    <button class="btn">Kirim pesanan</button>
+  </form>
+</div>
+{% endblock %}

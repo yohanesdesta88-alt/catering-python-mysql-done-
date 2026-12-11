@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="page-head">
+  <span class="eyebrow">AREA PENGGUNA</span>
+  <h1>Dashboard</h1>
+  <p>Selamat datang, {{ current_user.username }}. Ringkasan aktivitas akun {{ current_user.role }}.</p>
+</section>
+
+{% if current_user.role == 'vendor' %}
+  <div class="section-head"><h2>Ringkasan usaha Anda</h2><a class="btn" href="{{ url_for('vendor_catalog') }}">Kelola paket & menu saya</a></div>
+  <div class="stats-grid">
+    <div class="stat-card"><b>{{ counts.pesanan }}</b><span>Total pesanan masuk</span></div>
+    <div class="stat-card"><b>{{ counts.menunggu }}</b><span>Menunggu konfirmasi</span></div>
+    <div class="stat-card"><b>{{ counts.dikonfirmasi }}</b><span>Dikonfirmasi</span></div>
+    <div class="stat-card"><b>{{ counts.diproses }}</b><span>Sedang diproses</span></div>
+    <div class="stat-card"><b>{{ counts.selesai }}</b><span>Selesai</span></div>
+    <div class="stat-card"><b>{{ counts.dibatalkan }}</b><span>Dibatalkan</span></div>
+    <div class="stat-card"><b>{{ counts.paket }}</b><span>Paket milik Anda</span></div>
+    <div class="stat-card"><b>{{ counts.menu }}</b><span>Menu milik Anda</span></div>
+  </div>
+  <div class="section-head" style="margin-top:28px"><div><h2>Seluruh pesanan masuk dan data klien</h2><p>Hanya pesanan yang masuk ke vendor Anda.</p></div><a class="btn btn-light" href="{{ url_for('my_orders') }}">Lihat semua pesanan</a></div>
+  <div class="panel table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Klien</th><th>Kontak klien</th><th>Acara</th><th>Paket</th><th>Tanggal & lokasi</th><th>Tamu</th><th>Total</th><th>Pembayaran</th><th>Status</th><th>Detail</th></tr></thead>
+      <tbody>
+      {% for o in recent_orders %}
+        <tr>
+          <td>#{{ o.id_pesanan }}</td><td><b>{{ o.nama_klien }}</b></td>
+          <td>{{ o.telepon_klien }}<br><small>{{ o.email_klien }}</small><br><small>{{ o.alamat_klien }}</small></td>
+          <td>{{ o.nama_acara }}</td><td>{{ o.nama_paket }}</td>
+          <td>{{ o.tanggal_acara }}<br><small>{{ o.lokasi_acara }}</small></td>
+          <td>{{ o.jumlah_tamu }}</td><td>Rp{{ "{:,.0f}".format(o.total_harga|float).replace(",", ".") }}</td>
+          <td>{{ (o.status_pembayaran or 'Belum ada')|replace('_',' ')|title }}<br><small>Terbayar: Rp{{ "{:,.0f}".format(o.total_terbayar|float).replace(",", ".") }}</small></td>
+          <td>{{ o.status_pesanan|replace('_',' ')|title }}</td>
+          <td><a class="btn btn-small" href="{{ url_for('order_detail', order_id=o.id_pesanan) }}">Buka</a></td>
+        </tr>
+      {% else %}<tr><td colspan="11">Belum ada pesanan yang masuk ke akun vendor Anda.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+{% elif current_user.role == 'admin' %}
+  <div class="section-head"><h2>Ringkasan seluruh database</h2><a class="btn" href="{{ url_for('crud_home') }}">Kelola Data</a></div>
+  <div class="stats-grid">{% for table,count in counts.items() %}<a class="stat-card" href="{{ url_for('crud_list', table=table) }}"><b>{{ count }}</b><span>{{ table|replace('_',' ')|title }}</span></a>{% endfor %}</div>
+  <div class="section-head" style="margin-top:28px"><h2>Seluruh pesanan dari semua vendor</h2><a class="btn btn-light" href="{{ url_for('my_orders') }}">Lihat seluruh pesanan</a></div>
+  <div class="panel table-wrap"><table>
+    <thead><tr><th>ID</th><th>Klien</th><th>Kontak klien</th><th>Acara</th><th>Vendor</th><th>Paket</th><th>Tanggal</th><th>Total</th><th>Status pesanan</th><th>Pembayaran</th><th>Detail</th></tr></thead>
+    <tbody>{% for o in recent_orders %}<tr><td>#{{ o.id_pesanan }}</td><td>{{ o.nama_klien }}</td><td>{{ o.telepon_klien }}<br><small>{{ o.email_klien }}</small><br><small>{{ o.alamat_klien }}</small></td><td>{{ o.nama_acara }}<br><small>{{ o.lokasi_acara }}</small></td><td>{{ o.nama_vendor }}</td><td>{{ o.nama_paket }}</td><td>{{ o.tanggal_acara }}</td><td>Rp{{ "{:,.0f}".format(o.total_harga|float).replace(",", ".") }}</td><td>{{ o.status_pesanan|replace('_',' ')|title }}</td><td>{{ (o.status_pembayaran or 'Belum ada')|replace('_',' ')|title }}</td><td><a class="btn btn-small" href="{{ url_for('order_detail', order_id=o.id_pesanan) }}">Buka</a></td></tr>
+    {% else %}<tr><td colspan="11">Belum ada pesanan.</td></tr>{% endfor %}</tbody>
+  </table></div>
+
+{% else %}
+  <div class="stats-grid">
+    <div class="stat-card"><b>{{ counts.pesanan }}</b><span>Total pesanan saya</span></div>
+    <div class="stat-card"><b>{{ counts.menunggu }}</b><span>Menunggu konfirmasi</span></div>
+    <div class="stat-card"><b>{{ counts.selesai }}</b><span>Pesanan selesai</span></div>
+  </div>
+  <div class="panel" style="margin-top:20px"><h2>Area Klien</h2><p>Temukan paket catering dari berbagai vendor, buat pesanan, lalu pantau pembayaran dan pengiriman.</p><a class="btn" href="{{ url_for('packages') }}">Lihat paket catering</a> <a class="btn btn-light" href="{{ url_for('my_orders') }}">Pesanan saya</a></div>
+{% endif %}
+{% endblock %}

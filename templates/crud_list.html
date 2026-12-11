@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}CRUD {{ table }}{% endblock %}{% block content %}
+<section class="page-head"><span class="eyebrow">ADMIN · DATABASE</span><h1>{{ table }}</h1><p>Menampilkan seluruh data pada tabel ini.</p><a class="btn" href="{{ url_for('crud_form', table=table) }}">+ Tambah data</a> <a class="btn btn-light" href="{{ url_for('crud_home') }}">Kembali</a></section>
+<div class="panel table-wrap"><table><thead><tr>{% for c in columns %}<th>{{ c.name }}</th>{% endfor %}<th>Aksi</th></tr></thead><tbody>
+{% for row in rows %}<tr>{% for c in columns %}<td>{{ row[c.name] }}</td>{% endfor %}<td><div class="actions"><a class="btn btn-small" href="{{ url_for('crud_form', table=table, record_id=row[pk]) }}">Edit</a><form method="post" action="{{ url_for('crud_delete', table=table, record_id=row[pk]) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="btn btn-small btn-danger">Hapus</button></form></div></td></tr>{% else %}<tr><td colspan="{{ columns|length + 1 }}">Belum ada data.</td></tr>{% endfor %}
+</tbody></table></div>{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}{% block title %}Paket Catering{% endblock %}
+{% block content %}
+<section class="page-head">
+  <span class="eyebrow">KATALOG VENDOR</span>
+  <h1>Paket catering</h1>
+  <p>Pilih paket yang sudah disediakan vendor. Setiap paket menampilkan menu dan kapasitasnya.</p>
+</section>
+<div class="grid">
+{% for p in packages %}
+  <article class="card">
+    <span class="tag">{{ p.nama_vendor }}</span>
+    <h3>{{ p.nama_paket }}</h3>
+    <p>{{ p.deskripsi }}</p>
+    <strong>Rp {{ "{:,.0f}".format(p.harga|float).replace(",", ".") }}</strong>
+    <small>Kapasitas hingga {{ p.kapasitas }} tamu</small>
+    <div class="menu-preview">
+      <b>Isi paket</b>
+      <ul>{% for d in components.get(p.id_paket, []) %}
+        <li>{{ d.nama_menu }} <span>{{ d.jumlah }} porsi</span></li>
+      {% else %}<li>Komposisi paket belum ditambahkan vendor.</li>{% endfor %}</ul>
+    </div>
+    {% if current_user and current_user.role == 'klien' %}
+      <a class="btn" href="{{ url_for('order', package_id=p.id_paket) }}">Pesan paket ini</a>
+    {% elif not current_user %}
+      <a class="btn" href="{{ url_for('order', package_id=p.id_paket) }}">Masuk / Daftar untuk pesan</a>
+    {% endif %}
+  </article>
+{% else %}
+  <div class="empty">Belum ada paket catering yang tersedia.</div>
+{% endfor %}
+</div>
+{% endblock %}

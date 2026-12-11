@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block title %}Daftar Menu{% endblock %}{% block content %}
+<section class="page-head"><span class="eyebrow">KATALOG MAKANAN</span><h1>Menu makanan</h1><p>Daftar menu yang tersedia dari vendor.</p></section>
+<div class="grid">{% for m in menus %}<article class="card"><span class="tag">{{ m.nama_vendor }} · {{ m.kategori }}</span><h3>{{ m.nama_menu }}</h3><p>{{ m.deskripsi }}</p><strong>Rp {{ "{:,.0f}".format(m.harga).replace(",", ".") }}</strong></article>{% else %}<div class="empty">Belum ada menu.</div>{% endfor %}</div>{% endblock %}

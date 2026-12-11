@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Beranda | DapurKita{% endblock %}
+{% block content %}
+<section class="hero">
+  <div><span class="eyebrow">MOMEN SPESIAL, HIDANGAN ISTIMEWA</span>
+    <h1>Rayakan hari bahagia dengan <em>rasa terbaik.</em></h1>
+    <p>Solusi catering dan kebutuhan acara pernikahan yang praktis. Pilih paket, atur kebutuhan, lalu pesan secara online.</p>
+    <a class="btn" href="{{ url_for('packages') }}">Jelajahi paket</a>
+    <div class="stats"><span><b>Praktis</b><small>Pemesanan online</small></span><span><b>Terencana</b><small>Jadwal terkelola</small></span><span><b>Terpadu</b><small>Data MySQL</small></span></div>
+  </div><div class="hero-art"><div class="plate">🍽️</div><div class="note">Hari istimewa<br><b>dimulai dari sini</b></div></div>
+</section>
+<section class="section-head"><div><span class="eyebrow">PILIHAN UNTUK ACARAMU</span><h2>Paket catering</h2></div><a href="{{ url_for('packages') }}">Lihat semua →</a></section>
+<div class="grid">
+{% for p in packages %}<article class="card"><span class="tag">{{ p.nama_vendor }}</span><h3>{{ p.nama_paket }}</h3><p>{{ p.deskripsi }}</p><strong>Rp {{ "{:,.0f}".format(p.harga).replace(",", ".") }}</strong><small>Kapasitas {{ p.kapasitas }} tamu</small></article>{% else %}<div class="empty">Belum ada paket tersedia.</div>{% endfor %}
+</div>
+{% endblock %}

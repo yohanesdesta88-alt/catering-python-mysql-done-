@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Masuk{% endblock %}{% block content %}
+<section class="auth"><div><span class="eyebrow">SELAMAT DATANG KEMBALI</span><h1>Masuk ke DapurKita.</h1><p>Kelola pesanan dan rencanakan acara istimewamu.</p></div>
+<form class="panel" method="post"><input type="hidden" name="next" value="{{ request.args.get('next', '') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h2>Masuk akun</h2>
+<label>Username atau email<input name="identity" required></label><label>Password<input type="password" name="password" required></label>
+<button class="btn wide">Masuk</button><p class="muted">Belum punya akun? <a href="{{ url_for('register', next=request.args.get('next', '')) }}">Daftar</a></p>
+</form></section>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}kelola Database{% endblock %}{% block content %}
+<section class="page-head"><span class="eyebrow">ADMINISTRATOR</span><h1>Kelola Database</h1><p>Kelola seluruh 10 tabel MySQL: tambah, lihat, ubah, dan hapus data.</p></section>
+<div class="stats-grid">{% for table,count in stats.items() %}<a class="stat-card" href="{{ url_for('crud_list', table=table) }}"><b>{{ count }}</b><span>{{ table }}</span><small>Buka pengelolaan →</small></a>{% endfor %}</div>
+{% endblock %}

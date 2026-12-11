@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Form {{ table }}{% endblock %}{% block content %}
+<section class="page-head"><span class="eyebrow">ADMIN · CRUD</span><h1>{{ 'Ubah' if editing else 'Tambah' }} data {{ table }}</h1><p>Primary key AUTO_INCREMENT dibuat otomatis oleh MySQL.</p></section>
+<form class="panel form-panel" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<div class="form-grid">{% for field in fields %}{% set c=field.column %}{% set opt=field.options %}<label>{{ c.name }}{% if c.name == 'password' and editing %}<small>Kosongkan jika password tidak ingin diganti.</small>{% endif %}
+{% if opt.kind == 'enum' %}<select name="{{ c.name }}" {% if c.nullable == 'NO' %}required{% endif %}>{% for v in opt.options %}<option value="{{ v }}" {% if field.value|string == v %}selected{% endif %}>{{ v }}</option>{% endfor %}</select>
+{% elif opt.kind == 'foreign' %}<select name="{{ c.name }}" {% if c.nullable == 'NO' %}required{% endif %}><option value="">-- Pilih ID terkait --</option>{% for value,label in opt.options %}<option value="{{ value }}" {% if field.value|string == value|string %}selected{% endif %}>{{ value }} — {{ label }}</option>{% endfor %}</select>
+{% elif opt.kind == 'textarea' %}<textarea name="{{ c.name }}" {% if c.nullable == 'NO' %}required{% endif %}>{{ field.value or '' }}</textarea>
+{% else %}<input name="{{ c.name }}" type="{{ opt.kind }}" value="{{ field.value if field.value is not none else '' }}" {% if opt.kind == 'password' %}{% if not editing %}required{% endif %} placeholder="Password akun"{% endif %} {% if c.nullable == 'NO' and opt.kind != 'password' %}required{% endif %}>{% endif %}
+</label>{% endfor %}</div>
+<button class="btn">{{ 'Simpan perubahan' if editing else 'Tambah data' }}</button> <a class="btn btn-light" href="{{ url_for('crud_list', table=table) }}">Batal</a></form>{% endblock %}

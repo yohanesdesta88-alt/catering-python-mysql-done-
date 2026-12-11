@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Daftar{% endblock %}{% block content %}
+<section class="auth"><div><span class="eyebrow">GABUNG DAPURKITA</span><h1>Buat akun baru.</h1><p>Daftar sebagai klien atau vendor catering.</p></div>
+<form class="panel" method="post"><input type="hidden" name="next" value="{{ request.args.get('next', '') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><h2>Daftar akun</h2>
+<label>Daftar sebagai<select name="role"><option value="klien">Klien</option><option value="vendor">Vendor</option></select></label>
+<label>Nama lengkap / nama vendor<input name="nama" required></label><label>Username<input name="username" required></label>
+<label>Email<input type="email" name="email" required></label><label>Password<input type="password" name="password" minlength="6" required></label>
+<label>Nomor telepon<input name="telepon" required></label><label>Alamat<textarea name="alamat" required></textarea></label>
+<button class="btn wide">Buat akun</button></form></section>{% endblock %}

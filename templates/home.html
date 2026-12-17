@@ -10,6 +10,6 @@
 </section>
 <section class="section-head"><div><span class="eyebrow">PILIHAN UNTUK ACARAMU</span><h2>Paket catering</h2></div><a href="{{ url_for('packages') }}">Lihat semua →</a></section>
 <div class="grid">
-{% for p in packages %}<article class="card"><span class="tag">{{ p.nama_vendor }}</span><h3>{{ p.nama_paket }}</h3><p>{{ p.deskripsi }}</p><strong>Rp {{ "{:,.0f}".format(p.harga).replace(",", ".") }}</strong><small>Kapasitas {{ p.kapasitas }} tamu</small></article>{% else %}<div class="empty">Belum ada paket tersedia.</div>{% endfor %}
+{% for p in packages %}<article class="card"><span class="tag">{{ p.nama_vendor }}</span><h3>{{ p.nama_paket }}</h3><p>{{ p.deskripsi }}</p><strong><a href="{{url_for('packages')}}"class="packages-prices">Rp {{ "{:,.0f}".format(p.harga).replace(",", ".") }}</a></strong><small>Kapasitas {{ p.kapasitas }} tamu</small></article>{% else %}<div class="empty">Belum ada paket tersedia.</div>{% endfor %}
 </div>
 {% endblock %}
